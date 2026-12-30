@@ -96,7 +96,7 @@ let done=false;
 async function covers(){
  $('note').hidden=true;$('shelf').classList.add('wait');let bad=false;
  const need=[...new Set(all.flatMap(a=>[a.c&&!(own?X.c[a.c]?.n:X.c[a.c])?a.c:0,...(a.t||[]).map(t=>t&&!X.t[t]?t:0)]).filter(Boolean))];
- for(const at of own?['KR','US']:['US']){const left=need.filter(n=>!X.t[n]&&!(own?X.c[n]?.n:X.c[n]));for(let i=0;i<left.length;i+=120){const r=await jp(`${IT}lookup?id=${left.slice(i,i+120).join(',')}&country=${at}${at==='KR'?'&lang=ko_kr':''}`);if(!r){bad=true;break}for(const x of r.results||[])x.wrapperType==='track'?keepT(x):x.collectionId&&keepC(x);X.at=Date.now()}}
+ for(const at of own?['US','KR']:['US']){const left=need.filter(n=>!X.t[n]&&!(own?X.c[n]?.n:X.c[n]));for(let i=0;i<left.length;i+=120){const r=await jp(`${IT}lookup?id=${left.slice(i,i+120).join(',')}&country=${at}`);if(!r){bad=true;break}for(const x of r.results||[])x.wrapperType==='track'?keepT(x):x.collectionId&&keepC(x);X.at=Date.now()}}
  if(own){for(const a of all){const x=X.c[a.c];a.al=a.set.n||(x?.n||'이름을 못 불러온 앨범').replace(/ - (Single|EP)$/,'');a.ar=a.set.a||x?.a||'';a.y=x?.y||''}tabs();build()}
  save(NS+'album-it',X);$('shelf').classList.remove('wait');done=true;paint();
  if(bad)return note('표지를 불러오지 못했어요. 앨범은 그대로 고를 수 있어요.','다시 불러오기',covers);
@@ -131,7 +131,7 @@ const P={a:null,src:'it',i:0,on:false,job:0},au=$('au'),TR={},say=t=>$('ns').tex
 /* 팔 끝이 판의 바깥(0)에서 안쪽(1)으로 가는 각도 */
 const ang=p=>{let d=2;if(p!=null){const r=3.6-2.1*Math.min(1,p),l=6.75,c=6.664;d=64.2-Math.acos((l*l+c*c-r*r)/(2*l*c))*180/Math.PI}$('arm').style.setProperty('--a',d+'deg')};
 async function tracks(a){const k=key(a);if(TR[k])return TR[k];let r;if(a.t)r=a.t.map((t,i)=>({...(X.t[t]||{}),n:a.so[i]||X.t[t]?.n||a.al})).filter(x=>x.p);
- else if(cid(a)){let d=await jp(`${IT}lookup?id=${cid(a)}&entity=song&country=${own?'KR&lang=ko_kr':'US'}&limit=60`);if(!d)return null;if(own&&(d.results||[]).length<2)d=await jp(`${IT}lookup?id=${cid(a)}&entity=song&country=US&limit=60`)||d;r=(d.results||[]).filter(x=>x.wrapperType==='track'&&ok(x.previewUrl)).map(x=>({n:x.trackName,p:ok(x.previewUrl)}))}else r=[];
+ else if(cid(a)){let d=await jp(`${IT}lookup?id=${cid(a)}&entity=song&country=US&limit=60`);if(!d)return null;if(own&&(d.results||[]).length<2)d=await jp(`${IT}lookup?id=${cid(a)}&entity=song&country=KR&limit=60`)||d;r=(d.results||[]).filter(x=>x.wrapperType==='track'&&ok(x.previewUrl)).map(x=>({n:x.trackName,p:ok(x.previewUrl)}))}else r=[];
  if(r.length)TR[k]=r;return r}
 function face(){const a=P.a;if(!a)return;$('deck').classList.toggle('on',P.on);for(const b of[$('pw'),$('pw2')]){b.hidden=false;b.innerHTML=P.on?STOP:PLAY;b.setAttribute('aria-label',P.on?'멈춤':'재생')}
  $('nw').textContent=name(a);$('dock').hidden=false;$('up').innerHTML=`<span class="nm">${esc(name(a))}</span><span class="nm">${esc(sub(a))}</span>`;$('pg').hidden=false;more()}
