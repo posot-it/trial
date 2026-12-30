@@ -96,7 +96,7 @@ async function covers(){
 }
 let act=null;function note(t,b,f){act=f;$('note').innerHTML=`<span>${esc(t)}</span><button class="line">${esc(b)}</button>`;$('note').hidden=false}
 $('note').addEventListener('click',e=>{if(e.target.closest('button')){$('note').hidden=true;act?.()}});
-function sleeve(a){const im=u=>`<img src="${big(u,300)}" alt="" loading="lazy" onerror="this.remove()">`,u=a.mix?[...new Set((a.t||[]).map(t=>X.t[t]?.i).filter(Boolean))]:[info(a)?.i].filter(Boolean);if(!u.length&&done&&a.v)u.push(`https://i.ytimg.com/vi/${a.v[0][1]}/hqdefault.jpg`);
+function sleeve(a){const im=u=>`<img src="${big(u,300)}"${/ytimg/.test(u)?' style="transform:scale(1.34)"':''} alt="" loading="lazy" onerror="this.remove()">`,u=a.mix?[...new Set((a.t||[]).map(t=>X.t[t]?.i).filter(Boolean))]:[info(a)?.i].filter(Boolean);if(!u.length&&done&&a.v)u.push(`https://i.ytimg.com/vi/${a.v[0][1]}/hqdefault.jpg`);
  return `<span class="cv"><span>${esc(name(a))}</span>${u.length>3?`<span class="g4">${u.slice(0,4).map(im).join('')}</span>`:u.length?im(u[0]):''}</span>`}
 
 /* ---------- 선반 ---------- */
