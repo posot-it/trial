@@ -34,6 +34,7 @@ body.demo #app{margin-top:44px!important}body.demo #cover{padding-top:62px}
 @media(min-width:821px){:root:not([data-fur=off]) body.demo #sp{height:clamp(560px,calc(100vh - 294px),920px)}}
 @media(max-width:820px){body.demo #app{margin-top:0!important;top:44px}}
 </style>
+<script data-goatcounter="https://posot-it.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <style>
@@ -417,7 +418,7 @@ const editing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagNa
 let press=0;const settle=()=>setTimeout(()=>{if(stale&&!press&&!editing()&&$('pop').hidden){stale=false;draw()}},60);
 document.addEventListener('focusout',settle);addEventListener('pointerdown',()=>{press=1},true);['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{press=0;settle()},true));
 const fresh=()=>!Object.keys(S).some(k=>k!='settings');
-function cover_(){const f=fresh()&&!LK(),b=LS.get('diary27h1nb'),n=b?Math.round((D(today())-D(b))/864e5):0;$('smp').hidden=!f||demo;$('cst').textContent=demo?'':f?'로그인 없이 바로 써요. 적은 건 이 기기에만 저장돼요':LK()?'내 구글 드라이브와 이어져 있어요':!b&&Object.keys(S).length>20?'설정에서 백업해 두면 안심이에요':n>20?`백업한 지 ${n}일 됐어요`:''}
+function cover_(){const f=fresh()&&!LK(),b=LS.get('diary27h1nb'),n=b?Math.round((D(today())-D(b))/864e5):0;$('smp').hidden=!f||demo;$('cst').textContent=demo?'':f?'로그인 없이 바로 써요. 적은 건 이 기기에만 저장돼요. 방문 횟수만 익명으로 세어요':LK()?'내 구글 드라이브와 이어져 있어요':!b&&Object.keys(S).length>20?'설정에서 백업해 두면 안심이에요':n>20?`백업한 지 ${n}일 됐어요`:''}
 async function boot(){mode='local';if(new URLSearchParams(location.search).has('sample')){sample();V={tab:wide()?'weekly':'daily',key:keyFor(wide()?'weekly':'daily')}}
  else{S=LS.get('diary27h1n')||{};M=LS.get('diary27h1nm')||{};const l=LS.get('diary27h1nv');if(l&&(l.tab=='daily'||T.some(t=>t[0]==l.tab)))V={tab:l.tab,key:keyFor(l.tab)}}
  ready=true;look();draw();cover_();await loadPh();if(V.tab=='memo')draw();if(!hashLink())cloud()}
