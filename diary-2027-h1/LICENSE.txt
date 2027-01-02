@@ -1,0 +1,16 @@
+2027 다이어리 — 사용 조건 / Terms of use
+© 2027 포소트잇 (posot-it). All rights reserved.
+
+[허용]
+- 개인적으로 쓰는 것 (웹 페이지 사용, 굿노트 속지 사용)
+
+[금지 — 작성자의 서면 허락 없이는 안 돼요]
+- 코드·디자인·문구를 복사하거나 수정해서 다시 배포·공유하는 것
+- 판매하거나 유료 서비스·상품에 넣는 것
+- 이 코드를 그대로 혹은 비슷하게 다른 사람·AI에게 만들게 해서 유사 제품을 내는 것
+- 작성자 표시(저작권 문구)를 지우는 것
+
+문의: https://github.com/posot-it
+
+Personal use only. Copying, modification, redistribution, resale, and building a derivative or substantially similar product from this code or design are not permitted without the author's prior written permission. Do not remove copyright notices.
+Identifier: PIT27-77D20F8417E5
